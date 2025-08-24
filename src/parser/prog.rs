@@ -7,9 +7,11 @@ use nom::{
 
 use crate::{
     ast::program::Program,
-    parser::{Tokens, stmt::parse_stmt},
+    parser::{ParserError, Tokens, stmt::parse_stmt},
 };
 
-pub fn parse_prog<'a, 'b>(tokens: Tokens<'a, 'b>) -> IResult<Tokens<'a, 'b>, Program<'a>, ()> {
+pub fn parse_prog<'a, 'b>(
+    tokens: Tokens<'a, 'b>,
+) -> IResult<Tokens<'a, 'b>, Program<'a>, ParserError<'a>> {
     map(terminated(many0(parse_stmt), eof), Program::new).parse(tokens)
 }

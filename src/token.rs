@@ -1,6 +1,6 @@
 use std::num::ParseIntError;
 
-use logos::{Lexer, Logos};
+use logos::Logos;
 use thiserror::Error;
 
 #[derive(Debug, Logos, Clone, Copy, PartialEq, Eq)]
@@ -27,18 +27,10 @@ pub enum Token<'a> {
     #[token(";")] Semi,
 
     // Others
-    #[regex(r"[0-9]+", num)]
+    #[regex(r"[0-9]+", |lex| lex.slice().parse())]
     Num(isize),
-    #[regex(r"[a-zA-Z_][a-zA-Z0-9_]*", ident)]
+    #[regex(r"[a-zA-Z_][a-zA-Z0-9_]*", |lex| lex.slice())]
     Ident(&'a str),
-}
-
-fn num<'a>(lex: &mut Lexer<'a, Token<'a>>) -> Result<isize, ParseIntError> {
-    lex.slice().parse()
-}
-
-fn ident<'a>(lex: &mut Lexer<'a, Token<'a>>) -> &'a str {
-    lex.slice()
 }
 
 #[derive(Debug, Error, Clone, PartialEq, Default)]

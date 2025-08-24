@@ -7,11 +7,13 @@ use nom::{
 
 use crate::{
     ast::expression::{Node, Unary, UnaryOp},
-    parser::{Tokens, prim::parse_prim, primitive::token},
+    parser::{ParserError, Tokens, prim::parse_prim, primitive::token},
     token::Token,
 };
 
-pub fn parse_unary<'a, 'b>(tokens: Tokens<'a, 'b>) -> IResult<Tokens<'a, 'b>, Node<'a>, ()> {
+pub fn parse_unary<'a, 'b>(
+    tokens: Tokens<'a, 'b>,
+) -> IResult<Tokens<'a, 'b>, Node<'a>, ParserError<'a>> {
     map(
         pair(
             opt(alt((

@@ -8,11 +8,13 @@ use nom::{
 
 use crate::{
     ast::expression::{Binary, BinaryOp, Node},
-    parser::{Tokens, primitive::token, term::parse_term},
+    parser::{ParserError, Tokens, primitive::token, term::parse_term},
     token::Token,
 };
 
-pub fn parse_expr<'a, 'b>(tokens: Tokens<'a, 'b>) -> IResult<Tokens<'a, 'b>, Node<'a>, ()> {
+pub fn parse_expr<'a, 'b>(
+    tokens: Tokens<'a, 'b>,
+) -> IResult<Tokens<'a, 'b>, Node<'a>, ParserError<'a>> {
     map(
         pair(
             parse_term,

@@ -5,5 +5,12 @@ mod parser;
 mod token;
 
 pub fn run(src: &str) {
-    parse(src).unwrap().eval();
+    let ast = match parse(src) {
+        Ok(ast) => ast,
+        Err(err) => {
+            println!("{err}");
+            return;
+        }
+    };
+    ast.eval();
 }

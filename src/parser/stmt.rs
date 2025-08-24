@@ -8,14 +8,16 @@ use nom::{
 use crate::{
     ast::statement::{Assignment, Statement},
     parser::{
-        Tokens,
+        ParserError, Tokens,
         expr::parse_expr,
         primitive::{ident, token},
     },
     token::Token,
 };
 
-pub fn parse_stmt<'a, 'b>(tokens: Tokens<'a, 'b>) -> IResult<Tokens<'a, 'b>, Statement<'a>, ()> {
+pub fn parse_stmt<'a, 'b>(
+    tokens: Tokens<'a, 'b>,
+) -> IResult<Tokens<'a, 'b>, Statement<'a>, ParserError<'a>> {
     map(
         pair(
             opt(alt((
